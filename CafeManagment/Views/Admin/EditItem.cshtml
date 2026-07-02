@@ -1,0 +1,80 @@
+﻿@model CafeManagment.Models.Item
+@{
+    ViewData["Title"] = "Modify Menu Item";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #fcfbfa;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .form-container {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 25px rgba(111, 78, 55, 0.06);
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .btn-save {
+        background-color: #6f4e37;
+        color: white;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-save:hover {
+            background-color: #4a3319;
+            color: white;
+        }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="form-container p-5">
+        <h2 class="font-weight-bold mb-2" style="font-family: 'Playfair Display', serif; color: #4a3319;">Edit Item Details</h2>
+        <p class="text-muted mb-4">Modify pricing, description, or update item presentation assets.</p>
+
+        <form asp-action="EditItem" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="ItemId" />
+            <input type="hidden" asp-for="Image" />
+
+            <div class="mb-3">
+                <label class="form-label font-weight-bold">Product Name</label>
+                <input asp-for="Name" class="form-control" placeholder="e.g., Iced Caramel Macchiato" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select asp-for="cid" asp-items="ViewBag.Categories" class="form-select" required>
+                    <option value="">-- Choose Category --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price (₹)</label>
+                <input asp-for="Price" type="number" step="0.01" class="form-control" placeholder="0.00" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Describe the item flavors..."></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Update Asset Image <small class="text-muted">(Optional)</small></label>
+                <input asp-for="Itemfile" type="file" class="form-control" accept="image/*" />
+                <div class="form-text">Leave blank to retain your current active thumbnail file.</div>
+            </div>
+
+            <div class="d-flex gap-3 mt-4">
+                <button type="submit" class="btn btn-save px-4 py-2 w-100 shadow-sm">Save Changes</button>
+                <a asp-action="AdminDashboard" class="btn btn-outline-secondary px-4 py-2 w-100" style="border-radius: 25px;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

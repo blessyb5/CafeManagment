@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "Welcome to Our Cafe";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    .font-heading {
+        font-family: 'Playfair Display', serif;
+        color: #4a3319;
+    }
+
+    .font-body {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background-color: #fcfbfa;
+        font-family: 'Poppins', sans-serif;
+        color: #5a4a42;
+    }
+
+    .hero-container {
+        background: linear-gradient(rgba(43, 27, 16, 0.65), rgba(43, 27, 16, 0.65)), url('/images/hmp.jpeg') no-repeat center center;
+        background-size: cover;
+        border-radius: 24px;
+        padding: 100px 40px;
+        margin-bottom: 60px;
+        box-shadow: 0 12px 30px rgba(111, 78, 55, 0.15);
+    }
+
+    .btn-premium-hero {
+        background-color: #6f4e37;
+        color: white;
+        border-radius: 30px;
+        padding: 14px 36px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        text-decoration: none;
+    }
+
+        .btn-premium-hero:hover {
+            background-color: transparent;
+            color: white;
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+    .experience-card {
+        background: white;
+        border: 1px solid #f1f0ec;
+        border-radius: 20px;
+        padding: 35px 25px;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(111, 78, 55, 0.02);
+    }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(111, 78, 55, 0.08);
+        }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        background-color: #f5f2eb;
+        color: #6f4e37;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin: 0 auto 20px auto;
+    }
+
+    .info-strip {
+        background-color: #2b1b10;
+        color: #f5f2eb;
+        border-radius: 20px;
+        padding: 40px;
+        margin-top: 60px;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="hero-container text-center text-white">
+        <h1 class="font-heading display-4 fw-bold mb-3 text-white">Crafted with Passion.<br>Served With Care.</h1>
+        <p class="fs-5 mx-auto mb-5 opacity-90" style="max-width: 650px; font-weight: 300; line-height: 1.7;">
+            Step inside and escape the rush. Experience the rich warmth of artisan single-origin coffees, hand-whisked matcha, premium loose teas, and freshly baked savory pastries.
+        </p>
+        <div class="mt-4">
+            <a asp-controller="Menu" asp-action="MainMenu" class="btn-premium-hero shadow">
+                EXPLORE OUR MENU
+            </a>
+        </div>
+    </div>
+
+    <div class="text-center my-5">
+        <span class="text-uppercase tracking-wider small fw-bold" style="color: #6f4e37; letter-spacing: 2px;">Why Visit Us</span>
+        <h2 class="font-heading fw-bold mt-2 mb-4" style="font-size: 2.3rem;">The Perfect Brew Sequence</h2>
+    </div>
+
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="experience-card h-100">
+                <div class="icon-circle">🌱</div>
+                <h4 class="font-heading fw-bold h5 mb-3">Sustainably Sourced</h4>
+                <p class="text-muted small mb-0">We partner directly with family-owned coffee estates to bring you premium, 100% Arabica beans harvested ethically.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="experience-card h-100">
+                <div class="icon-circle">🔥</div>
+                <h4 class="font-heading fw-bold h5 mb-3">Artisan Roasting</h4>
+                <p class="text-muted small mb-0">Our beans are freshly precision-roasted in small, dedicated batches weekly to lock in distinct aromatic profiles and notes.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="experience-card h-100">
+                <div class="icon-circle">🥐</div>
+                <h4 class="font-heading fw-bold h5 mb-3">Fresh Baked Daily</h4>
+                <p class="text-muted small mb-0">Flaky croissants, gourmet cookies, and delicious savory updates rolled and baked every single morning by our master pastry chefs.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-strip text-center shadow-sm">
+        <div class="row align-items-center g-4">
+            <div class="col-md-4 border-end border-secondary border-opacity-25">
+                <h5 class="text-uppercase small tracking-widest text-muted mb-2">Operational Hours</h5>
+                <p class="mb-0 font-heading fs-5 text-white">Mon - Sun: 7:00 AM - 10:00 PM</p>
+            </div>
+            <div class="col-md-4 border-end border-secondary border-opacity-25">
+                <h5 class="text-uppercase small tracking-widest text-muted mb-2">Our Sanctuary Location</h5>
+                <p class="mb-0 font-heading fs-5 text-white">123 Espresso Blvd, Cafe District</p>
+            </div>
+            <div class="col-md-4">
+                <h5 class="text-uppercase small tracking-widest text-muted mb-2">Need a Table reservation?</h5>
+                <p class="mb-0 font-heading fs-5 text-white">+1 (555) 893-2739</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,220 @@
+﻿@model List<CafeManagment.Models.Item>
+@{
+    ViewData["Title"] = "Menu Items";
+}
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #fcfbfa;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .cafe-header {
+        font-family: 'Playfair Display', Georgia, serif;
+        color: #4a3319;
+        font-weight: 700;
+        font-size: 2.5rem;
+    }
+
+    .products-grid-container {
+        padding-top: 80px !important;
+        margin-top: 20px;
+    }
+
+    .mccafe-card {
+        border: none;
+        border-radius: 16px;
+        background-color: #f1f0ec;
+        transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        padding: 24px;
+        padding-top: 80px; 
+        text-align: center;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        width: 100%;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    }
+
+    .mccafe-img-wrapper {
+        position: absolute;
+        top: -70px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        width: 150px;
+        height: 150px;
+        display: inline-block;
+        transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .mccafe-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; 
+        transition: transform 0.4s ease;
+    }
+
+    .mccafe-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        color: #2b1b10;
+        font-size: 1.35rem;
+        margin-bottom: 8px;
+    }
+
+    .mccafe-desc {
+        font-size: 0.85rem;
+        color: #7a7570;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    .mccafe-options {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        text-align: left;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 0;
+        margin-top: 10px;
+    }
+
+    .option-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #4a3319;
+    }
+
+    .option-select {
+        border: none;
+        background: transparent;
+        font-size: 0.8rem;
+        color: #6f4e37;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+    }
+
+    .mccafe-price {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #6f4e37;
+        margin: 15px 0;
+        display: block;
+        transition: color 0.3s ease;
+    }
+
+    .btn-mccafe-basket {
+        background-color: #ffffff;
+        color: #6f4e37;
+        font-weight: 600;
+        border: 2px solid #6f4e37;
+        border-radius: 25px;
+        padding: 8px 24px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+
+    .mccafe-card:hover {
+        background-color: #dec8b3;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(111, 78, 55, 0.15);
+    }
+
+        .mccafe-card:hover .mccafe-img-wrapper {
+            transform: translateX(-50%) translateY(-12px) scale(1.08);
+        }
+
+        .mccafe-card:hover .mccafe-title {
+            color: #ffffff;
+        }
+
+        .mccafe-card:hover .mccafe-desc {
+            color: #f7f4f0;
+        }
+
+        .mccafe-card:hover .mccafe-price {
+            color: #ffffff;
+        }
+
+        .mccafe-card:hover .mccafe-options {
+            max-height: 150px;
+            opacity: 1;
+            padding-top: 12px;
+        }
+
+        .mccafe-card:hover .btn-mccafe-basket {
+            background-color: #ffffff;
+            color: #2b1b10;
+            border-color: #ffffff;
+        }
+</style>
+
+<div class="container mt-4">
+    <div class="mb-5">
+        <a asp-action="MainMenu" class="btn btn-sm btn-outline-dark" style="border-radius: 20px;">
+            &larr; Back to Categories
+        </a>
+    </div>
+
+    <div class="text-center mb-5">
+        <h2 class="cafe-header">Our Menu Items</h2>
+        <div style="width: 60px; height: 3px; background-color: #6f4e37; margin: 15px auto;"></div>
+    </div>
+
+    <div class="row g-4 gy-5 products-grid-container">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex align-items-stretch mb-4">
+                    <div class="mccafe-card">
+
+                        <div class="mccafe-img-wrapper">
+                            <img src="/images/items/@item.Image" class="mccafe-img" alt="@item.Name"
+                                 onerror="this.onerror=null; this.src='/images/hmp.jpeg';">
+                        </div>
+
+                        <div class="mt-2">
+                            <h4 class="mccafe-title">@item.Name</h4>
+                            <p class="mccafe-desc">@item.Description</p>
+                        </div>
+
+                        <div>
+                            <span class="mccafe-price">₹@item.Price</span>
+                            <div class="mt-3">
+                                <a asp-controller="Cart" asp-action="AddToBasket" asp-route-itemId="@item.ItemId"
+                                   class="btn btn-mccafe-basket shadow-sm text-center d-block" style="text-decoration: none;">
+                                    Add to Basket
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center mt-5">
+                <div class="alert alert-light p-5 shadow-sm" style="border-radius: 15px;">
+                    <h4 class="text-muted">No treats discovered in this selection yet!</h4>
+                    <p class="text-muted mb-0">Use your management control deck to add delicious products right into this row view.</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
